@@ -46,7 +46,7 @@ Le chemin d'une question :
 ## Structure du dépôt
 
 ```
-P7/
+projet7-rag-puls-events/
 ├── README.md                 Ce fichier
 ├── requirements.txt          Environnement complet de développement (versions exactes)
 ├── requirements-api.txt      Dépendances installées dans l'image Docker (versions exactes)
@@ -92,8 +92,8 @@ Docker garantit les mêmes versions de bibliothèques sur toutes les machines. C
 ### 1. Récupérer le projet et créer le fichier `.env`
 
 ```
-git clone <adresse-du-depot>
-cd P7
+git clone https://github.com/afrae-R/projet7-rag-puls-events.git
+cd projet7-rag-puls-events
 ```
 
 Copier `.env.example` en `.env`, puis le remplir avec vos propres valeurs :
