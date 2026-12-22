@@ -1,0 +1,15 @@
+# Lance l'API avec une seule commande :  docker compose up --build
+# (docker-compose décrit COMMENT lancer le conteneur : port, clés, dossiers partagés)
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"          # port de ton ordinateur : port du conteneur -> http://127.0.0.1:8000
+    env_file:
+      - .env                 # MISTRAL_API_KEY et REBUILD_API_KEY : lues au lancement, jamais copiées dans l'image
+    volumes:
+      - ./data:/app/data                 # données téléchargées et chunks (partagés avec ton ordinateur)
+      - ./index_faiss:/app/index_faiss   # l'index : il survit à l'arrêt du conteneur
+      - ./index_variantes:/app/index_variantes   # les index de la comparaison des découpages
+      - ./evaluation:/app/evaluation     # questions annotées et résultats : les fichiers créés restent sur ton ordinateur
+    restart: unless-stopped

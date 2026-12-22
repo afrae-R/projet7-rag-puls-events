@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor U as Utilisateur
+    participant API as API FastAPI
+    participant RAG as Chaîne RAG
+    participant IDX as Index Faiss
+    participant MIS as API Mistral
+
+    U->>API: POST /ask {question}
+    Note over API: valider la question (1 à 500 caractères)
+    alt index absent
+        API-->>U: 503 système non prêt
+    else index chargé
+        API->>RAG: repondre(question)
+        Note over RAG: détecter la ville (code Python)
+        RAG->>MIS: mistral-embed : vectoriser la question
+        MIS-->>RAG: 1 024 nombres
+        RAG->>IDX: chercher 8 évènements à venir + 5 passés
+        IDX-->>RAG: chunks les plus proches et distances
+        Note over RAG: fiches numérotées, statut calculé par le code
+        RAG->>MIS: mistral-small : consigne + fiches + question
+        MIS-->>RAG: introduction + numéros choisis
+        Note over RAG: rédiger la liste (titres, dates, liens copiés de la base)
+        RAG-->>API: réponse + sources
+        API-->>U: 200 JSON {reponse, sources}
+    end

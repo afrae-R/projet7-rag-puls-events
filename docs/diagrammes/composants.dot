@@ -1,0 +1,36 @@
+digraph composants {
+  rankdir=TB; nodesep=0.7; ranksep=0.55; newrank=true; splines=spline;
+  node  [fontname="Inter", fontsize=13, style=filled, fillcolor="#FFFFFF", color="#1F3A5F", penwidth=1.5, margin="0.18,0.12"];
+  edge  [fontname="Inter", fontsize=11, color="#44546A", arrowhead=vee, penwidth=1.2];
+
+  /* Ligne 1 : utilisation (en ligne) */
+  usr [shape=box, style="rounded,filled", fillcolor="#FFF2CC", label="Services métier\nutilisateurs"];
+  api [shape=component, fillcolor="#E2EFDA", label="«component»\nAPI FastAPI\n/health · /metadata · /ask · /rebuild"];
+  rag [shape=component, fillcolor="#E2EFDA", label="«component»\nChaîne RAG\nrag.py · rechercher.py"];
+  ev  [shape=component, fillcolor="#FCE4D6", label="«component»\nÉvaluation (tests)\nevaluer · evaluer_ragas\ncomparer_decoupages · comparer_k"];
+
+  /* Ligne 2 : données et services externes */
+  idx [shape=cylinder, fillcolor="#DEEAF6", label="«datastore»\nindex_faiss\nFaiss · 1 312 chunks"];
+  mis [shape=component, fillcolor="#F2F2F2", label="«external»\nAPI Mistral\nmistral-embed · mistral-small"];
+
+  /* Ligne 3 : préparation de la base */
+  oa  [shape=component, fillcolor="#F2F2F2", label="«external»\nAPI Open Agenda"];
+  rec [shape=component, fillcolor="#DDEBF7", label="«component»\nrecuperer_\nevenements"];
+  net [shape=component, fillcolor="#DDEBF7", label="«component»\nnettoyer_\nevenements"];
+  dec [shape=component, fillcolor="#DDEBF7", label="«component»\ndecouper_evenements\ntechniques_decoupage"];
+  con [shape=component, fillcolor="#DDEBF7", label="«component»\nconstruire_index"];
+
+
+  usr -> api [label=" HTTP / JSON ", penwidth=1.8];
+  api -> rag [style=dashed, label=" utilise "];
+  ev  -> rag [style=dashed, label=" teste "];
+  rag -> idx [style=dashed, label=" recherche "];
+  rag -> mis [style=dashed, label=" vectorise, choisit "];
+  con -> idx [style=dashed, label=" écrit "];
+  con -> mis [style=dashed, label=" vectorise "];
+  oa  -> rec [style=dashed, label=" HTTPS "];
+  rec -> net [style=dashed];
+  net -> dec [style=dashed];
+  dec -> con [style=dashed];
+  api -> con [style=dotted, color="#C55A11", fontcolor="#C55A11", label=" /rebuild déclenche ", constraint=false];
+}

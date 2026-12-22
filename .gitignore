@@ -1,0 +1,23 @@
+# Environnement virtuel
+.venv/
+
+# Clé d'API et variables secrètes
+.env
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Données et index générés par les scripts (recréés avec les commandes du README)
+data/*.csv
+index_faiss/
+index_faiss_essai/
+index_faiss_nouveau/
+index_faiss_ancien/
+index_variantes/
+
+# Ancienne copie du rapport a la racine (la version a jour est dans docs/)
+/Rapport_technique_P7.docx
+*.zip

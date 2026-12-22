@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor A as Administrateur
+    participant API as API FastAPI
+    participant REC as reconstruire.py
+    participant OA as API Open Agenda
+    participant MIS as API Mistral
+
+    A->>API: POST /rebuild (en-tête X-API-Key)
+    Note over API: vérifier la clé (401 ou 403), refuser si une reconstruction est en cours (409)
+    API->>REC: reconstruire(actualiser)
+    opt actualiser_donnees = true
+        REC->>OA: télécharger les évènements
+        OA-->>REC: données brutes
+        Note over REC: nettoyer (HTML, doublons, agendas non culturels)
+    end
+    Note over REC: découper (phrases entières, 1 000 caractères)
+    REC->>MIS: mistral-embed : vectoriser les chunks par lots de 100
+    MIS-->>REC: vecteurs
+    Note over REC: construire et vérifier l'index dans un dossier temporaire, puis remplacer l'ancien seulement s'il est complet
+    REC-->>API: bilan (évènements, chunks, durée)
+    Note over API: recharger la chaîne et recalculer /metadata
+    API-->>A: 200 JSON bilan

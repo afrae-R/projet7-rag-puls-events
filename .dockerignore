@@ -1,0 +1,18 @@
+# Fichiers que Docker ne doit JAMAIS copier dans l'image
+.env
+.venv/
+.git/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+notebooks/
+data/
+index_faiss/
+index_faiss_essai/
+index_faiss_nouveau/
+index_faiss_ancien/
+index_variantes/
+evaluation/resultats_*.csv
+*.pdf
+*.png

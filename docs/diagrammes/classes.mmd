@@ -1,0 +1,60 @@
+classDiagram
+    direction LR
+    class Question {
+        +str question
+        +refuser_question_vide()
+    }
+    class ReponseQuestion {
+        +str reponse
+        +list~Source~ sources
+    }
+    class Source {
+        +str titre
+        +str ville
+        +str date
+        +str lien
+        +float distance
+    }
+    class ReponseChoisie {
+        +str introduction
+        +list~int~ evenements
+    }
+    class Metadonnees {
+        +int evenements
+        +int chunks
+        +list~str~ villes
+        +PeriodeCouverte periode
+        +StatutsEvenements statuts
+        +str index_construit_le
+    }
+    class Etat {
+        +chaine
+        +int chunks
+        +Metadonnees metadonnees
+        +Lock verrou_reconstruction
+    }
+    class Decoupeur {
+        <<interface>>
+        +split_text(texte) list~str~
+    }
+    class DecoupeurNaif {
+        +int taille
+        +int chevauchement
+    }
+    class DecoupeurPhrases {
+        +int taille
+    }
+    class DecoupeurSemantique {
+        +int percentile
+        +float seuil
+        +calibrer(textes)
+    }
+    class RecursiveCharacterTextSplitter {
+        <<LangChain>>
+    }
+    ReponseQuestion "1" o-- "*" Source
+    Etat "1" o-- "0..1" Metadonnees
+    Decoupeur <|.. DecoupeurNaif
+    Decoupeur <|.. DecoupeurPhrases
+    Decoupeur <|.. DecoupeurSemantique
+    Decoupeur <|.. RecursiveCharacterTextSplitter
